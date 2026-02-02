@@ -1,0 +1,20 @@
+[package]
+name = "ey"
+version = "0.1.0"
+edition = "2024"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+
+[dependencies]
+hyper = { version = "1", features = ["client", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["client", "client-legacy", "http1", "http2", "tokio"] }
+# hyper-rustls = { version = "0.27", features = ["http1", "http2", "webpki-roots"] }
+hyper-tls = { version = "0.6", features = ["alpn"] }
+native-tls = { version = "0.2", features = ["alpn"] }
+tokio-native-tls = "0.3"
+http-body-util = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
